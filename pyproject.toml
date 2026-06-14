@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "downloader-app"
+version = "0.1.0"
+description = "CLI para descargar videos y audio con yt-dlp."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp>=2024.1.1",
+]
+
+[project.scripts]
+downloader-app = "downloader_app.cli:run"
+
+[tool.setuptools]
+packages = ["downloader_app"]
+package-dir = {"downloader_app" = "."}
