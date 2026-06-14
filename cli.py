@@ -33,8 +33,10 @@ def _ask_download_mode() -> DownloadMode:
 def run() -> int:
     print("=== Descargador universal de videos (yt-dlp) ===")
     print("Compatible con YouTube, TikTok, Instagram, Facebook y mas.\n")
-    if shutil.which("ffmpeg") is None:
+    ffmpeg_available = shutil.which("ffmpeg") is not None
+    if not ffmpeg_available:
         print("Aviso: ffmpeg no esta instalado. Se descargara en formato unico (sin merge).")
+        print("El modo solo audio MP3 requiere ffmpeg.")
         print("Para mejor calidad, instala ffmpeg y vuelve a ejecutar.\n")
 
     try:
@@ -51,6 +53,11 @@ def run() -> int:
     print("\nIniciando descarga...")
     print(f"Destino: {request.output_dir}")
     print(f"Modo: {request.mode.label}")
+
+    if request.mode.audio_only and not ffmpeg_available:
+        print("\nNo se puede convertir a MP3 porque ffmpeg no esta instalado.")
+        print("Instala ffmpeg o elige un modo de video.")
+        return 1
 
     try:
         download_video(request)

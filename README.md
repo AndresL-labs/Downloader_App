@@ -28,4 +28,5 @@ La aplicacion permite elegir la URL, la carpeta de destino, el modo de descarga 
 ## Notas
 
 - Sin `ffmpeg`, la descarga de video usa el mejor formato unico disponible.
+- El modo solo audio MP3 requiere `ffmpeg` para convertir el archivo descargado.
 - Para ver formatos manuales disponibles puedes ejecutar `yt-dlp -F <URL>`.
